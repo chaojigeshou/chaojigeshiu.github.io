@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TheForge锻造模拟器-中文版</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mineralsearch.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forge_history.css') }}">
+    <style>
+        body {
+            -webkit-user-select: none; /* Safari */
+            -moz-user-select: none; /* Firefox */
+            -ms-user-select: none; /* IE10+/Edge */
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="page-loading">
+    <!-- 页面加载动画标题 -->
+    <div class="animated-title">TheForge锻造模拟器</div>
+    
+    <button id="theme-toggle" class="theme-toggle" title="切换深色模式">🌙</button>
+    
+    <div class="container">
+        <h1>欢迎来到国内的锻造模拟器</h1>
+        <p>这是一个使用py中flask库进行编写的网址</p>
+        
+        <div class="game-container">
+            <!-- 错误消息弹窗 -->
+            <!-- 弹窗将通过JavaScript动态创建 -->
+            
+            <!-- 左侧矿物列表 -->
+            <div class="mineral-list">
+                <div class="toggle-buttons">
+                    <button id="equipment-toggle" class="toggle-button active">装备</button>
+                    <button id="weapon-toggle" class="toggle-button">武器</button>
+                </div>
+                <h3>矿物列表</h3>
+                <div class="search-container">
+                    <select class="sort-select" id="mineral-sort">
+                        <option value="default">默认排序</option>
+                        <option value="asc">名称正序</option>
+                        <option value="desc">名称倒序</option>
+                        <option value="rarity-asc">稀有度正序</option>
+                        <option value="rarity-desc">稀有度倒序</option>
+                    </select>
+                    <input type="text" class="search-input" placeholder="搜索矿物..." id="mineral-search">
+                    <select class="filter-select" id="mineral-filter">
+                        <option value="all">全部类型</option>
+                        <option value="common">普通矿物</option>
+                        <option value="rare">稀有矿物</option>
+                        <option value="epic">史诗矿物</option>
+                        <option value="legendary">传说矿物</option>
+                    </select>
+                </div>
+                <div class="mineral-grid">
+                    <div class="mineral-item common" data-mineral="stone" data-rarity="common">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23808080'/%3E%3C/svg%3E" alt="石头">
+                        <div class="mineral-name">石头</div>
+                        <span class="mineral-tag common">普通</span>
+                    </div>
+                    <div class="mineral-item common" data-mineral="sand_stone" data-rarity="common">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='30' width='80' height='40' rx='10' fill='%23D2B48C'/%3E%3C/svg%3E" alt="砂石">
+                        <div class="mineral-name">砂石</div>
+                        <span class="mineral-tag common">普通</span>
+                    </div>
+                    <div class="mineral-item common" data-mineral="copper" data-rarity="common">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23B87333'/%3E%3C/svg%3E" alt="铜矿">
+                        <div class="mineral-name">铜矿</div>
+                        <span class="mineral-tag common">普通</span>
+                    </div>
+                    <div class="mineral-item common" data-mineral="iron" data-rarity="common">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23666666'/%3E%3C/svg%3E" alt="铁矿">
+                        <div class="mineral-name">铁矿</div>
+                        <span class="mineral-tag common">普通</span>
+                    </div>
+                    <div class="mineral-item common" data-mineral="tin" data-rarity="common">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23C0C0C0'/%3E%3C/svg%3E" alt="锡矿">
+                        <div class="mineral-name">锡矿</div>
+                        <span class="mineral-tag common">普通</span>
+                    </div>
+                    <div class="mineral-item uncommon" data-mineral="silver" data-rarity="uncommon">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' rx='5' fill='%23C0C0C0'/%3E%3C/svg%3E" alt="银矿">
+                        <div class="mineral-name">银矿</div>
+                        <span class="mineral-tag uncommon">稀有</span>
+                    </div>
+                    <div class="mineral-item uncommon" data-mineral="gold" data-rarity="uncommon">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFD700'/%3E%3C/svg%3E" alt="金矿">
+                        <div class="mineral-name">金矿</div>
+                        <span class="mineral-tag uncommon">稀有</span>
+                    </div>
+                    <div class="mineral-item uncommon" data-mineral="mushroomith" data-rarity="uncommon">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%238B4513'/%3E%3Ccircle cx='35' cy='40' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='65' cy='40' r='5' fill='%23FFFFFF'/%3E%3Cpath d='M40,60 Q50,70 60,60' stroke='%23000000' stroke-width='3' fill='none'/%3E%3C/svg%3E" alt="蘑菇石">
+                        <div class="mineral-name">蘑菇石</div>
+                        <span class="mineral-tag uncommon">稀有</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="platinum" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 80,30 80,70 50,90 20,70 20,30' fill='%23E5E4E2'/%3E%3C/svg%3E" alt="铂金矿">
+                        <div class="mineral-name">铂金矿</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="bananite" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='30' width='60' height='40' rx='20' fill='%23FFD700'/%3E%3C/svg%3E" alt="香蕉石">
+                        <div class="mineral-name">香蕉石</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item common" data-mineral="cardboardite" data-rarity="common">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='25' width='70' height='50' rx='5' fill='%23D2B48C'/%3E%3C/svg%3E" alt="纸板矿石">
+                        <div class="mineral-name">纸板矿石</div>
+                        <span class="mineral-tag common">普通</span>
+                    </div>
+                    <div class="mineral-item legendary" data-mineral="aite" data-rarity="legendary">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%230000FF'/%3E%3C/svg%3E" alt="不知道叫啥">
+                        <div class="mineral-name">不知道叫啥</div>
+                        <span class="mineral-tag legendary">传说</span>
+                    </div>
+                    <div class="mineral-item common" data-mineral="poopite" data-rarity="common">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='50' rx='35' ry='25' fill='%238B4513'/%3E%3C/svg%3E" alt="粪矿">
+                        <div class="mineral-name">粪矿</div>
+                        <span class="mineral-tag common">普通</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="cobalt" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%230047AB'/%3E%3C/svg%3E" alt="钴矿">
+                        <div class="mineral-name">钴矿</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="titanium" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,15 85,50 50,85 15,50' fill='%2387CEEB'/%3E%3C/svg%3E" alt="钛矿">
+                        <div class="mineral-name">钛矿</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item uncommon" data-mineral="volcanic_rock" data-rarity="uncommon">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF0000'/%3E%3C/svg%3E" alt="火山岩">
+                        <div class="mineral-name">火山岩</div>
+                        <span class="mineral-tag uncommon">稀有</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="lapis_lazuli" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' fill='%230000FF'/%3E%3C/svg%3E" alt="琉璃矿">
+                        <div class="mineral-name">琉璃矿</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item uncommon" data-mineral="quartz" data-rarity="uncommon">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FFFFFF'/%3E%3C/svg%3E" alt="石英">
+                        <div class="mineral-name">石英</div>
+                        <span class="mineral-tag uncommon">稀有</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="amethyst" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%239966CC'/%3E%3C/svg%3E" alt="紫水晶矿石">
+                        <div class="mineral-name">紫水晶矿石</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="topaz" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FFD700'/%3E%3C/svg%3E" alt="黄玉">
+                        <div class="mineral-name">黄玉</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item legendary" data-mineral="diamond" data-rarity="legendary">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 70,35 95,40 75,65 80,95 50,80 20,95 25,65 5,40 30,35' fill='%23B9F2FF'/%3E%3C/svg%3E" alt="钻石">
+                        <div class="mineral-name">钻石</div>
+                        <span class="mineral-tag legendary">传说</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="sapphire" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%230F52BA'/%3E%3C/svg%3E" alt="蓝宝石">
+                        <div class="mineral-name">蓝宝石</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item uncommon" data-mineral="cuprite" data-rarity="uncommon">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23CC0000'/%3E%3C/svg%3E" alt="杯矿">
+                        <div class="mineral-name">杯矿</div>
+                        <span class="mineral-tag uncommon">稀有</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="obsidian" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' fill='%23000000'/%3E%3C/svg%3E" alt="黑曜石">
+                        <div class="mineral-name">黑曜石</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item legendary" data-mineral="emerald" data-rarity="legendary">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%2350C878'/%3E%3C/svg%3E" alt="翡翠">
+                        <div class="mineral-name">翡翠</div>
+                        <span class="mineral-tag legendary">传说</span>
+                    </div>
+                    <div class="mineral-item legendary" data-mineral="ruby" data-rarity="legendary">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23E0115F'/%3E%3C/svg%3E" alt="红宝石">
+                        <div class="mineral-name">红宝石</div>
+                        <span class="mineral-tag legendary">传说</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="rivalite" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF0000'/%3E%3C/svg%3E" alt="竞争矿石">
+                        <div class="mineral-name">竞争矿石</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="uranium" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%2300FF00'/%3E%3C/svg%3E" alt="铀矿">
+                        <div class="mineral-name">铀矿</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item legendary" data-mineral="myhril" data-rarity="legendary">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%2300FFFF'/%3E%3C/svg%3E" alt="迈瑞尔矿石">
+                        <div class="mineral-name">迈瑞尔矿石</div>
+                        <span class="mineral-tag legendary">传说</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="eye_ore" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23000000'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23FFFFFF'/%3E%3C/svg%3E" alt="猫眼矿">
+                        <div class="mineral-name">猫眼矿</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="fireite" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF4500'/%3E%3C/svg%3E" alt="火焰石">
+                        <div class="mineral-name">火焰石</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="magmaite" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF0000'/%3E%3C/svg%3E" alt="岩浆石">
+                        <div class="mineral-name">岩浆石</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="lightite" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFFF00'/%3E%3C/svg%3E" alt="轻石">
+                        <div class="mineral-name">轻石</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item legendary" data-mineral="demonite" data-rarity="legendary">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%238B0000'/%3E%3C/svg%3E" alt="恶魔石">
+                        <div class="mineral-name">恶魔石</div>
+                        <span class="mineral-tag legendary">传说</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="darkryte" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' fill='%23000000'/%3E%3C/svg%3E" alt="黑石">
+                        <div class="mineral-name">黑石</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="blue_crystal" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%230000FF'/%3E%3C/svg%3E" alt="蓝水晶">
+                        <div class="mineral-name">蓝水晶</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="orange_crystal" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FFA500'/%3E%3C/svg%3E" alt="橙水晶">
+                        <div class="mineral-name">橙水晶</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="green_crystal" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%2300FF00'/%3E%3C/svg%3E" alt="绿水晶">
+                        <div class="mineral-name">绿水晶</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item rare" data-mineral="magenta_crystal" data-rarity="rare">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FF00FF'/%3E%3C/svg%3E" alt="紫水晶">
+                        <div class="mineral-name">紫水晶</div>
+                        <span class="mineral-tag rare">罕见</span>
+                    </div>
+                    <div class="mineral-item epic" data-mineral="crimson_crystal" data-rarity="epic">
+                        <img class="mineral-icon-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23DC143C'/%3E%3C/svg%3E" alt="深红色水晶">
+                        <div class="mineral-name">深红色水晶</div>
+                        <span class="mineral-tag epic">史诗</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧锻造台 -->
+            <!--
+            <div class="forge">
+                <h3>锻造台</h3>
+                <div class="forge-grid">
+                    <div class="forge-slot" id="slot1"></div>
+                    <div class="forge-slot" id="slot2"></div>
+                    <div class="forge-slot" id="slot3"></div>
+                    <div class="forge-slot" id="slot4"></div>
+                    <div class="forge-slot" id="slot5"></div>
+                    <div class="forge-slot" id="slot6"></div>
+                    <div class="forge-slot" id="slot7"></div>
+                    <div class="forge-slot" id="slot8"></div>
+                    <div class="forge-slot" id="slot9"></div>
+                </div>
+            </div>
+            -->
+            
+            <!-- 右侧格子区域 -->
+            <div class="grid-container">
+                <h3 class="grid-title">物品栏</h3>
+                <div class="slots-grid">
+                    <div class="slot" data-slot="1">
+                        <div class="slot-icon">🕳️</div>
+                        <div class="slot-label">格子 1</div>
+                        <div class="slot-info">
+                            <span class="slot-quantity">0</span>
+                            <span class="slot-rate">1</span>
+                        </div>
+                    </div>
+                    <div class="slot" data-slot="2">
+                        <div class="slot-icon">🕳️</div>
+                        <div class="slot-label">格子 2</div>
+                        <div class="slot-info">
+                            <span class="slot-quantity">0</span>
+                            <span class="slot-rate">1</span>
+                        </div>
+                    </div>
+                    <div class="slot" data-slot="3">
+                        <div class="slot-icon">🕳️</div>
+                        <div class="slot-label">格子 3</div>
+                        <div class="slot-info">
+                            <span class="slot-quantity">0</span>
+                            <span class="slot-rate">1</span>
+                        </div>
+                    </div>
+                    <div class="slot" data-slot="4">
+                        <div class="slot-icon">🕳️</div>
+                        <div class="slot-label">格子 4</div>
+                        <div class="slot-info">
+                            <span class="slot-quantity">0</span>
+                            <span class="slot-rate">1</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="forge-button-container">
+                    <button id="qte-toggle" class="qte-toggle">QTE: 关</button>
+                    <button id="forge-button-main" class="forge-button">锻造</button>
+                </div>
+                
+                <!-- 锻造记录区域 -->
+                <div class="forge-history-container">
+                    <h3 class="forge-history-title">锻造记录</h3>
+                    <button id="clear-history" class="clear-history-btn">清空记录</button>
+                    <div class="forge-history-content" id="forge-history-content">
+                        <p class="no-history-message">暂无锻造记录</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <p><a href="/about">关于我们</a> | <a href="/contact">联系方式</a></p>
+            <p>锻造交流群：1038550458.</p>
+            <p>最终解释权归群主所有所有.</p>
+        </footer>
+    </div>
+
+<script src="{{ url_for('static', filename='js/forge_simulator.js') }}"></script>
+<script>
+    // 主题切换功能
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // 切换按钮图标
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // 装备/武器切换功能
+        const equipmentToggle = document.getElementById('equipment-toggle');
+        const weaponToggle = document.getElementById('weapon-toggle');
+        
+        equipmentToggle.addEventListener('click', () => {
+            equipmentToggle.classList.add('active');
+            weaponToggle.classList.remove('active');
+            // 可以在这里添加装备相关的逻辑
+        });
+        
+        weaponToggle.addEventListener('click', () => {
+            weaponToggle.classList.add('active');
+            equipmentToggle.classList.remove('active');
+            // 可以在这里添加武器相关的逻辑
+        });
+        
+        // 修复锻造按钮事件监听器问题
+        function initializeForgeButton() {
+            const forgeButton = document.getElementById('forge-button-main');
+            if (forgeButton) {
+                // 移除可能存在的旧事件监听器
+                forgeButton.removeEventListener('click', handleForgeButtonClick);
+                // 添加新的事件监听器
+                forgeButton.addEventListener('click', handleForgeButtonClick);
+            }
+        }
+        
+        // 在页面加载完成后初始化锻造按钮
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeForgeButton();
+        });
+        
+        // 当切换到武器模式时重新初始化锻造按钮
+        weaponToggle.addEventListener('click', () => {
+            weaponToggle.classList.add('active');
+            equipmentToggle.classList.remove('active');
+            // 重新初始化锻造按钮
+            setTimeout(initializeForgeButton, 0);
+        });
+        
+        // 当切换到装备模式时也保持锻造按钮正常工作
+        equipmentToggle.addEventListener('click', () => {
+            equipmentToggle.classList.add('active');
+            weaponToggle.classList.remove('active');
+            // 重新初始化锻造按钮
+            setTimeout(initializeForgeButton, 0);
+        });
+        
+        // 游戏功能
+        let mineralSlots = {}; // 记录每种矿物对应的格子
+        
+        // 错误弹窗队列和计数
+        let errorQueue = [];
+        let errorCount = 0;
+        
+        // 显示错误弹窗
+        function showErrorPopup(message) {
+            errorCount++;
+            const popupId = 'error-' + errorCount;
+            
+            const popup = document.createElement('div');
+            popup.className = 'error-popup';
+            popup.id = popupId;
+            popup.innerHTML = `
+                <div class="error-popup-content">
+                    <span class="error-popup-message">${message}</span>
+                    <button class="error-popup-close" onclick="closeErrorPopup('${popupId}')">×</button>
+                </div>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            // 触发重排，让动画生效
+            setTimeout(() => {
+                popup.classList.add('show');
+            }, 10);
+            
+            // 调整弹窗位置
+            adjustErrorPopups();
+            
+            // 3秒后自动关闭
+            setTimeout(() => {
+                closeErrorPopup(popupId);
+            }, 3000);
+        }
+        
+        // 关闭错误弹窗
+        function closeErrorPopup(popupId) {
+            const popup = document.getElementById(popupId);
+            if (popup) {
+                // 先移除显示类，触发动画
+                popup.classList.remove('show');
+                // 等待动画结束后再移除元素
+                setTimeout(() => {
+                    if (popup.parentNode) {
+                        popup.remove();
+                        adjustErrorPopups();
+                    }
+                }, 500);
+            }
+        }
+        
+        // 调整错误弹窗位置
+        function adjustErrorPopups() {
+            const popups = document.querySelectorAll('.error-popup');
+            popups.forEach((popup, index) => {
+                popup.style.bottom = (20 + index * 70) + 'px';
+            });
+        }
+        
+
+        
+        // 矿物图标映射
+        const mineralIcons = {
+            'stone': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23808080'/%3E%3C/svg%3E",
+            'sand_stone': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='30' width='80' height='40' rx='10' fill='%23D2B48C'/%3E%3C/svg%3E",
+            'copper': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23B87333'/%3E%3C/svg%3E",
+            'iron': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23666666'/%3E%3C/svg%3E",
+            'tin': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23C0C0C0'/%3E%3C/svg%3E",
+            'silver': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' rx='5' fill='%23C0C0C0'/%3E%3C/svg%3E",
+            'gold': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFD700'/%3E%3C/svg%3E",
+            'mushroomith': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%238B4513'/%3E%3Ccircle cx='35' cy='40' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='65' cy='40' r='5' fill='%23FFFFFF'/%3E%3Cpath d='M40,60 Q50,70 60,60' stroke='%23000000' stroke-width='3' fill='none'/%3E%3C/svg%3E",
+            'platinum': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 80,30 80,70 50,90 20,70 20,30' fill='%23E5E4E2'/%3E%3C/svg%3E",
+            'bananite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='30' width='60' height='40' rx='20' fill='%23FFD700'/%3E%3C/svg%3E",
+            'cardboardite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='25' width='70' height='50' rx='5' fill='%23D2B48C'/%3E%3C/svg%3E",
+            'aite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%230000FF'/%3E%3C/svg%3E",
+            'poopite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='50' rx='35' ry='25' fill='%238B4513'/%3E%3C/svg%3E",
+            'cobalt': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%230047AB'/%3E%3C/svg%3E",
+            'titanium': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,15 85,50 50,85 15,50' fill='%2387CEEB'/%3E%3C/svg%3E",
+            'volcanic_rock': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF0000'/%3E%3C/svg%3E",
+            'lapis_lazuli': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' fill='%230000FF'/%3E%3C/svg%3E",
+            'quartz': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FFFFFF'/%3E%3C/svg%3E",
+            'amethyst': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%239966CC'/%3E%3C/svg%3E",
+            'topaz': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FFD700'/%3E%3C/svg%3E",
+            'diamond': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 70,35 95,40 75,65 80,95 50,80 20,95 25,65 5,40 30,35' fill='%23B9F2FF'/%3E%3C/svg%3E",
+            'sapphire': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%230F52BA'/%3E%3C/svg%3E",
+            'cuprite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23CC0000'/%3E%3C/svg%3E",
+            'obsidian': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' fill='%23000000'/%3E%3C/svg%3E",
+            'emerald': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%2350C878'/%3E%3C/svg%3E",
+            'ruby': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23E0115F'/%3E%3C/svg%3E",
+            'rivalite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF0000'/%3E%3C/svg%3E",
+            'uranium': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%2300FF00'/%3E%3C/svg%3E",
+            'myhril': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%2300FFFF'/%3E%3C/svg%3E",
+            'eye_ore': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23000000'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23FFFFFF'/%3E%3C/svg%3E",
+            'fireite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF4500'/%3E%3C/svg%3E",
+            'magmaite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FF0000'/%3E%3C/svg%3E",
+            'lightite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23FFFF00'/%3E%3C/svg%3E",
+            'demonite': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%238B0000'/%3E%3C/svg%3E",
+            'darkryte': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' fill='%23000000'/%3E%3C/svg%3E",
+            'blue_crystal': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%230000FF'/%3E%3C/svg%3E",
+            'orange_crystal': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FFA500'/%3E%3C/svg%3E",
+            'green_crystal': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%2300FF00'/%3E%3C/svg%3E",
+            'magenta_crystal': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23FF00FF'/%3E%3C/svg%3E",
+            'crimson_crystal': "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 90,50 50,90 10,50' fill='%23DC143C'/%3E%3C/svg%3E"
+        };
+
+        // 初始化每个格子的矿物信息
+        const slots = document.querySelectorAll('.slot');
+        slots.forEach((slot, index) => {
+            slot.dataset.mineral = ''; // 初始时格子中没有矿物
+        });
+        
+        // 搜索和筛选功能
+        const searchInput = document.getElementById('mineral-search');
+        const filterSelect = document.getElementById('mineral-filter');
+        const sortSelect = document.getElementById('mineral-sort');
+        const mineralItems = document.querySelectorAll('.mineral-item');
+        
+        // 定义稀有度等级
+        const rarityOrder = {
+            'common': 1,
+            'uncommon': 2,
+            'rare': 3,
+            'epic': 4,
+            'legendary': 5,
+            'mythic': 6
+        };
+        
+        // 搜索功能
+        searchInput.addEventListener('input', () => {
+            updateMineralDisplay();
+        });
+        
+        // 筛选功能
+        filterSelect.addEventListener('change', () => {
+            updateMineralDisplay();
+        });
+        
+        // 排序功能
+        sortSelect.addEventListener('change', () => {
+            sortMinerals();
+        });
+        
+        // 更新矿物显示（搜索和筛选）
+        function updateMineralDisplay() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filterValue = filterSelect.value;
+            
+            mineralItems.forEach(item => {
+                const mineralName = item.querySelector('.mineral-name').textContent.toLowerCase();
+                const rarity = item.dataset.rarity;
+                
+                const matchesSearch = mineralName.includes(searchTerm);
+                const matchesFilter = filterValue === 'all' || rarity === filterValue;
+                
+                if (matchesSearch && matchesFilter) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // 排序矿物
+        function sortMinerals() {
+            const sortOrder = sortSelect.value;
+            const mineralGrid = document.querySelector('.mineral-grid');
+            const mineralsArray = Array.from(mineralItems);
+            
+            mineralsArray.sort((a, b) => {
+                // 隐藏的元素始终排在最后
+                const aVisible = a.style.display !== 'none';
+                const bVisible = b.style.display !== 'none';
+                
+                if (!aVisible && !bVisible) return 0;
+                if (!aVisible) return 1;
+                if (!bVisible) return -1;
+                
+                switch (sortOrder) {
+                    case 'asc': // 名称正序
+                        const nameA = a.querySelector('.mineral-name').textContent.toLowerCase();
+                        const nameB = b.querySelector('.mineral-name').textContent.toLowerCase();
+                        return nameA.localeCompare(nameB);
+                        
+                    case 'desc': // 名称倒序
+                        const nameDescA = a.querySelector('.mineral-name').textContent.toLowerCase();
+                        const nameDescB = b.querySelector('.mineral-name').textContent.toLowerCase();
+                        return nameDescB.localeCompare(nameDescA);
+                        
+                    case 'rarity-asc': // 稀有度正序
+                        const rarityA = rarityOrder[a.dataset.rarity] || 0;
+                        const rarityB = rarityOrder[b.dataset.rarity] || 0;
+                        if (rarityA === rarityB) {
+                            // 稀有度相同时按名称排序
+                            const nameA = a.querySelector('.mineral-name').textContent.toLowerCase();
+                            const nameB = b.querySelector('.mineral-name').textContent.toLowerCase();
+                            return nameA.localeCompare(nameB);
+                        }
+                        return rarityA - rarityB;
+                        
+                    case 'rarity-desc': // 稀有度倒序
+                        const rarityDescA = rarityOrder[a.dataset.rarity] || 0;
+                        const rarityDescB = rarityOrder[b.dataset.rarity] || 0;
+                        if (rarityDescA === rarityDescB) {
+                            // 稀有度相同时按名称排序
+                            const nameA = a.querySelector('.mineral-name').textContent.toLowerCase();
+                            const nameB = b.querySelector('.mineral-name').textContent.toLowerCase();
+                            return nameB.localeCompare(nameA);
+                        }
+                        return rarityDescB - rarityDescA;
+                        
+                    case 'default':
+                    default:
+                        // 默认排序基于data-mineral属性在DOM中的原始顺序
+                        const posA = Array.from(mineralGrid.children).indexOf(a);
+                        const posB = Array.from(mineralGrid.children).indexOf(b);
+                        return posA - posB;
+                }
+            });
+            
+            // 重新排列元素
+            mineralsArray.forEach(mineral => {
+                mineralGrid.appendChild(mineral);
+            });
+        }
+        
+        // 左侧矿物选择 - 自动放入功能
+        document.querySelectorAll('.mineral-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const mineralType = item.getAttribute('data-mineral');
+                
+                // 检查该矿物是否已经存在于某个格子中
+                if (mineralSlots[mineralType]) {
+                    // 如果存在，增加数量
+                    const slot = mineralSlots[mineralType];
+                    const quantityElement = slot.querySelector('.slot-quantity');
+                    let quantity = parseInt(quantityElement.textContent) || 0;
+                    quantity++;
+                    quantityElement.textContent = quantity;
+                } else {
+                    // 如果不存在，寻找第一个空格子放入
+                    let placed = false;
+                    document.querySelectorAll('.slot').forEach(slot => {
+                        if (!placed && !slot.dataset.mineral) {
+                            // 找到空格子，放入矿物
+                            slot.dataset.mineral = mineralType;
+                            mineralSlots[mineralType] = slot;
+                            
+                            // 更新显示
+                            const quantityElement = slot.querySelector('.slot-quantity');
+                            quantityElement.textContent = '1';
+                            
+                            // 更新倍率显示
+                            const rateElement = slot.querySelector('.slot-rate');
+                            const rate = mineralRates[mineralType] || 1;
+                            rateElement.textContent = rate;
+                            
+                            // 显示数量和倍率
+                            const slotInfo = slot.querySelector('.slot-info');
+                            slotInfo.classList.add('has-mineral');
+                            
+                            // 更新图标
+                            const iconElement = slot.querySelector('.slot-icon');
+                            iconElement.innerHTML = `<img src="${mineralIcons[mineralType]}" style="width: 40px; height: 40px; object-fit: contain;">`;
+                            
+                            // 更新标签为矿物名称（去除标签部分）
+                            const nameLabel = slot.querySelector('.slot-label');
+                            const mineralNameElement = item.querySelector('.mineral-name');
+                            // 获取纯文本内容，排除标签
+                            const mineralName = mineralNameElement.childNodes[0].nodeValue || mineralNameElement.textContent.split('<')[0];
+                            nameLabel.textContent = mineralName.trim();
+                            
+                            placed = true;
+                        }
+                    });
+                    
+                    // 如果没有空格子，显示红色错误弹窗而不是网页弹窗
+                    if (!placed) {
+                        showErrorPopup('没有空余的格子了！');
+                    }
+                }
+                
+                // 移除之前选中的状态
+                document.querySelectorAll('.mineral-item').forEach(i => i.classList.remove('selected'));
+                // 设置当前选中
+                item.classList.add('selected');
+            });
+            
+            // 阻止双击时可能的选择功能
+            item.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+            });
+            
+            // 阻止文本选择
+            item.addEventListener('selectstart', (e) => {
+                e.preventDefault();
+            });
+        });
+        
+        // 格子右键减少功能
+        document.querySelectorAll('.slot').forEach(slot => {
+            slot.addEventListener('contextmenu', (e) => {
+                e.preventDefault(); // 阻止默认右键菜单
+                
+                const mineralType = slot.dataset.mineral;
+                if (!mineralType) return; // 格子为空，不处理
+                
+                const quantityElement = slot.querySelector('.slot-quantity');
+                let quantity = parseInt(quantityElement.textContent) || 0;
+                if (quantity > 0) {
+                    // 右键清空当前全部矿石
+                    quantity = 0;
+                    
+                    // 更新显示
+                    quantityElement.textContent = quantity;
+                    
+                    // 隐藏数量和倍率
+                    const slotInfo = slot.querySelector('.slot-info');
+                    slotInfo.classList.remove('has-mineral');
+                    
+                    // 重置图标
+                    const iconElement = slot.querySelector('.slot-icon');
+                    iconElement.innerHTML = '🕳️';
+                    
+                    // 重置标签
+                    const nameLabel = slot.querySelector('.slot-label');
+                    nameLabel.textContent = '格子 ' + slot.dataset.slot;
+                    
+                    // 清除矿物与格子的对应关系
+                    slot.dataset.mineral = '';
+                    delete mineralSlots[mineralType];
+                    
+                    // 自动排序，将后面的格子往前移动
+                    rearrangeSlots();
+                }
+            });
+            
+            // 左键减少功能
+            slot.addEventListener('click', () => {
+                const mineralType = slot.dataset.mineral;
+                if (!mineralType) return; // 格子为空，不处理
+                
+                const quantityElement = slot.querySelector('.slot-quantity');
+                let quantity = parseInt(quantityElement.textContent) || 0;
+                if (quantity > 0) {
+                    quantity--;
+                    
+                    // 更新显示
+                    quantityElement.textContent = quantity;
+                    if (quantity === 0) {
+                        // 隐藏数量和倍率
+                        const slotInfo = slot.querySelector('.slot-info');
+                        slotInfo.classList.remove('has-mineral');
+                        
+                        // 重置图标
+                        const iconElement = slot.querySelector('.slot-icon');
+                        iconElement.innerHTML = '🕳️';
+                        
+                        // 重置标签
+                        const nameLabel = slot.querySelector('.slot-label');
+                        nameLabel.textContent = '格子 ' + slot.dataset.slot;
+                        
+                        // 清除矿物与格子的对应关系
+                        slot.dataset.mineral = '';
+                        delete mineralSlots[mineralType];
+                        
+                        // 自动排序，将后面的格子往前移动
+                        rearrangeSlots();
+                    }
+                }
+            });
+            
+            // 阻止双击时可能的选择功能
+            slot.addEventListener('selectstart', (e) => {
+                e.preventDefault();
+            });
+        });
+        
+        // 重新排列格子中的矿物，将空格子往后移
+        function rearrangeSlots() {
+            // 收集所有非空的矿物数据
+            const mineralsData = [];
+            document.querySelectorAll('.slot').forEach(slot => {
+                if (slot.dataset.mineral) {
+                    mineralsData.push({
+                        mineralType: slot.dataset.mineral,
+                        quantity: parseInt(slot.querySelector('.slot-quantity').textContent),
+                        rate: parseFloat(slot.querySelector('.slot-rate').textContent),
+                        name: slot.querySelector('.slot-label').textContent
+                    });
+                    
+                    // 清空格子
+                    slot.dataset.mineral = '';
+                    slot.querySelector('.slot-quantity').textContent = '0';
+                    slot.querySelector('.slot-rate').textContent = '1';
+                    slot.querySelector('.slot-icon').innerHTML = '🕳️';
+                    slot.querySelector('.slot-label').textContent = '格子 ' + slot.dataset.slot;
+                    // 隐藏数量和倍率显示
+                    slot.querySelector('.slot-info').classList.remove('has-mineral');
+                }
+            });
+            
+            // 重新填充格子
+            mineralsData.forEach((data, index) => {
+                const slot = document.querySelectorAll('.slot')[index];
+                if (slot) {
+                    slot.dataset.mineral = data.mineralType;
+                    mineralSlots[data.mineralType] = slot;
+                    
+                    // 更新显示
+                    const quantityElement = slot.querySelector('.slot-quantity');
+                    quantityElement.textContent = data.quantity;
+                    
+                    // 更新倍率显示
+                    const rateElement = slot.querySelector('.slot-rate');
+                    rateElement.textContent = data.rate;
+                    
+                    // 显示数量和倍率
+                    const slotInfo = slot.querySelector('.slot-info');
+                    slotInfo.classList.add('has-mineral');
+                    
+                    // 更新图标
+                    const iconElement = slot.querySelector('.slot-icon');
+                    iconElement.innerHTML = `<img src="${mineralIcons[data.mineralType]}" style="width: 40px; height: 40px; object-fit: contain;">`;
+                    
+                    // 更新标签（确保去除标签部分）
+                    const nameLabel = slot.querySelector('.slot-label');
+                    // 从原始矿物列表中获取纯净的矿物名称
+                    const originalMineralItem = document.querySelector(`.mineral-item[data-mineral="${data.mineralType}"]`);
+                    if (originalMineralItem) {
+                        const mineralNameElement = originalMineralItem.querySelector('.mineral-name');
+                        // 获取纯文本内容，排除标签
+                        const mineralName = mineralNameElement.childNodes[0].nodeValue || mineralNameElement.textContent.split('<')[0];
+                        nameLabel.textContent = mineralName.trim();
+                    } else {
+                        nameLabel.textContent = data.name;
+                    }
+                }
+            });
+        }
+        
+        // 调整错误弹窗位置
+        function adjustErrorPopups() {
+            const popups = document.querySelectorAll('.error-popup');
+            popups.forEach((popup, index) => {
+                // 使用动画调整位置
+                popup.style.transition = 'all 0.3s ease';
+                popup.style.bottom = (20 + index * 70) + 'px';
+            });
+        }
+        
+        // 锻造按钮功能
+        // 使用事件监听器确保按钮始终能响应点击
+        document.addEventListener('DOMContentLoaded', function() {
+            const forgeButton = document.getElementById('forge-button-main');
+            if (forgeButton) {
+                forgeButton.addEventListener('click', handleForgeButtonClick);
+            }
+        });
+        
+        // 匕首类型及其概率
+        const daggerTypes = [
+            { name: 'Dagger', probability: 1/1, damage: 4.6, speed: 0.35, range: 6, price: 68 },
+            { name: 'Falchion Knife', probability: 1/2, damage: 4.3, speed: 0.35, range: 6, price: 68 },
+            { name: 'Gladius Daggers', probability: 1/4, damage: 4.3, speed: 0.35, range: 6, price: 68 },
+            { name: 'Hook Dagger', probability: 1/16, damage: 4.73, speed: 0.39, range: 6, price: 68 }
+        ];
+        
+        // 累积概率数组用于随机选择
+        const cumulativeProbabilities = [];
+        let sum = 0;
+        daggerTypes.forEach(type => {
+            sum += type.probability;
+            cumulativeProbabilities.push(sum);
+        });
+        
+        // 根据概率选择匕首类型
+        function selectDaggerType() {
+            const random = Math.random() * sum;
+            for (let i = 0; i < cumulativeProbabilities.length; i++) {
+                if (random <= cumulativeProbabilities[i]) {
+                    return daggerTypes[i];
+                }
+            }
+            return daggerTypes[daggerTypes.length - 1]; // 默认返回最后一个
+        }
+        
+        // 计算总倍率
+        function calculateTotalRate(minerals) {
+            // 如果没有矿物
+            if (minerals.length === 0) return 1;
+            
+            // 获取不同种类的矿物
+            const uniqueMinerals = [];
+            const mineralTypes = [];
+            
+            minerals.forEach(mineral => {
+                if (!mineralTypes.includes(mineral.type)) {
+                    mineralTypes.push(mineral.type);
+                    uniqueMinerals.push(mineral);
+                }
+            });
+            
+            // 计算不同种类矿物的平均倍率
+            const totalRate = uniqueMinerals.reduce((sum, mineral) => sum + (mineralRates[mineral.type] || 1), 0);
+            return totalRate / uniqueMinerals.length;
+        }
+        
+        // 获取倍率计算详情
+        function getRateCalculation(minerals) {
+            if (minerals.length === 0) return '1';
+            
+            // 获取不同种类的矿物
+            const uniqueMinerals = [];
+            const mineralTypes = [];
+            
+            minerals.forEach(mineral => {
+                if (!mineralTypes.includes(mineral.type)) {
+                    mineralTypes.push(mineral.type);
+                    uniqueMinerals.push(mineral);
+                }
+            });
+            
+            const allSame = uniqueMinerals.length === 1;
+            
+            if (allSame) {
+                const rate = mineralRates[uniqueMinerals[0].type] || 1;
+                return `${rate} (所有矿石相同)`;
+            } else {
+                let calculation = '';
+                let sum = 0;
+                uniqueMinerals.forEach((mineral, index) => {
+                    const rate = mineralRates[mineral.type] || 1;
+                    sum += rate;
+                    if (index > 0) calculation += ' + ';
+                    calculation += rate;
+                });
+                return `(${calculation}) ÷ ${uniqueMinerals.length} = ${sum}/${uniqueMinerals.length}`;
+            }
+        }
+        
+        // 获取使用的矿石信息
+        function getUsedMinerals(minerals) {
+            const mineralCount = {};
+            minerals.forEach(mineral => {
+                if (!mineralCount[mineral.type]) {
+                    mineralCount[mineral.type] = {
+                        name: getMineralName(mineral.type),
+                        quantity: 0,
+                        type: mineral.type
+                    };
+                }
+                mineralCount[mineral.type].quantity++;
+            });
+            
+            return Object.values(mineralCount);
+        }
+        
+        // 根据矿物类型获取名称
+        function getMineralName(type) {
+            const mineralItem = document.querySelector(`.mineral-item[data-mineral="${type}"]`);
+            if (mineralItem) {
+                const nameElement = mineralItem.querySelector('.mineral-name');
+                return nameElement.childNodes[0].nodeValue.trim();
+            }
+            return type;
+        }
+        
+        // 根据矿物数量选择武器类型（使用新的对应表）
+        function selectWeaponType(mineralCount) {
+            // 武器类型和矿石数量的对应表
+            // 格式：最小矿石数量: 武器类型
+            const weaponTable = {
+                3: ['匕首'],
+                4: ['匕首', '长剑'],
+                5: ['匕首', '长剑'],
+                6: ['长剑', '拳套'],
+                7: ['长剑', '拳套', '武士刀'],
+                8: ['长剑', '拳套', '武士刀'],
+                9: ['拳套', '武士刀'],
+                10: ['拳套', '武士刀', '大剑'],
+                11: ['拳套', '武士刀', '大剑'],
+                12: ['武士刀', '大剑'],
+                13: ['武士刀', '大剑', '重剑'],
+                14: ['武士刀', '大剑', '重剑'],
+                15: ['大剑', '重剑'],
+                16: ['大剑', '重剑', '大斧'],
+                17: ['大剑', '重剑', '大斧'],
+                18: ['重剑', '大斧'],
+                19: ['重剑', '大斧'],
+                20: ['重剑', '大斧'],
+                21: ['大斧'],
+                22: ['大斧']
+            };
+            
+            // 找到最接近的配置（不超过指定数量的最大配置）
+            let selectedCount = 3;
+            for (let count in weaponTable) {
+                if (count <= mineralCount) {
+                    selectedCount = count;
+                }
+            }
+            
+            // 返回该数量对应的武器类型
+            return weaponTable[selectedCount].map(name => ({name: name, probability: 100 / weaponTable[selectedCount].length}));
+        }
+        
+        // QTE功能开关状态
+        let qteEnabled = false;
+        
+        // QTE按钮切换功能
+        const qteToggle = document.getElementById('qte-toggle');
+        qteToggle.addEventListener('click', () => {
+            qteEnabled = !qteEnabled;
+            qteToggle.textContent = qteEnabled ? 'QTE: 开' : 'QTE: 关';
+            qteToggle.classList.toggle('active', qteEnabled);
+        });
+        
+        // 锻造按钮点击处理函数
+        function handleForgeButtonClick() {
+            // 检查是否选择了武器选项
+            if (!weaponToggle.classList.contains('active')) {
+                showErrorPopup('请选择武器选项再进行锻造');
+                return;
+            }
+            
+            // 收集所有格子中的矿物信息
+            const mineralsInSlots = [];
+            Object.values(mineralSlots).forEach(slot => {
+                const quantity = parseInt(slot.querySelector('.slot-quantity').textContent) || 0;
+                if (quantity > 0) {
+                    for (let i = 0; i < quantity; i++) {
+                        mineralsInSlots.push({
+                            type: slot.dataset.mineral,
+                            rate: mineralRates[slot.dataset.mineral] || 1
+                        });
+                    }
+                }
+            });
+            
+            // 检查矿物数量是否大于等于三
+            if (mineralsInSlots.length < 3) {
+                showErrorPopup('矿物数量不足无法锻造');
+                return;
+            }
+            
+            // 如果启用了QTE功能
+            if (qteEnabled) {
+                // 显示QTE提示
+                showErrorPopup('QTE功能已启用，请按提示操作！');
+                // 这里可以添加实际的QTE逻辑
+                return;
+            }
+            
+            const mineralCount = mineralsInSlots.length;
+            const weaponType = selectWeaponType(mineralCount);
+            
+            // 根据武器类型生成具体武器
+            let weaponDetails = "";
+            // 从概率数组中根据权重随机选择武器类型
+            const rand = Math.random() * 100;
+            let cumulativeProbability = 0;
+            let selectedWeapon = weaponType[0].name; // 默认选择第一个
+            
+            for (let i = 0; i < weaponType.length; i++) {
+                cumulativeProbability += weaponType[i].probability;
+                if (rand <= cumulativeProbability) {
+                    selectedWeapon = weaponType[i].name;
+                    break;
+                }
+            }
+            
+            if (selectedWeapon === '匕首') {
+                // 对于匕首，使用原来的匕首类型选择逻辑
+                const dagger = selectDaggerType();
+                const totalRate = calculateTotalRate(mineralsInSlots);
+                const finalDamage = (dagger.damage * totalRate).toFixed(2);
+                const finalPrice = Math.round(dagger.price * totalRate);
+                
+                // 根据匕首类型确定图片文件名
+                let imageName = '';
+                switch(dagger.name) {
+                    case 'Dagger':
+                        imageName = 'Dagger.png';
+                        break;
+                    case 'Falchion Knife':
+                        imageName = 'FalchionKnife.png';
+                        break;
+                    case 'Gladius Daggers':
+                        imageName = 'GladiusDaggers.png';
+                        break;
+                    case 'Hook Dagger':
+                        imageName = 'Hook.png';
+                        break;
+                }
+                
+                weaponDetails = `
+                    <div class="forge-result-header">锻造成功：${dagger.name}</div>
+                    <div class="forge-result-details">
+                        类型: ${selectedWeapon} | 伤害: ${finalDamage} | 攻速: ${dagger.speed} | 范围: ${dagger.range} | 价格: ${finalPrice}美金
+                    </div>
+                `;
+            } else {
+                // 其他武器类型使用通用属性（这里简化处理，实际应该有更详细的属性）
+                const baseDamage = 5.0; // 基础伤害
+                const totalRate = calculateTotalRate(mineralsInSlots);
+                const finalDamage = (baseDamage * totalRate).toFixed(2);
+                const finalPrice = Math.round(70 * totalRate); // 基础价格
+                
+                weaponDetails = `
+                    <div class="forge-result-header">锻造成功：${selectedWeapon}</div>
+                    <div class="forge-result-details">
+                        类型: ${selectedWeapon} | 伤害: ${finalDamage} | 攻速: 0.35 | 范围: 6 | 价格: ${finalPrice}美金
+                    </div>
+                `;
+            }
+            
+            // 计算倍率详情
+            const rateInfo = {
+                totalRate: calculateTotalRate(mineralsInSlots),
+                calculation: getRateCalculation(mineralsInSlots)
+            };
+            
+            // 获取使用的矿石信息
+            const usedMinerals = getUsedMinerals(mineralsInSlots);
+            
+            // 调用锻造成功函数，传递图片文件名
+            let imageName = '';
+            if (selectedWeapon === '匕首') {
+                // 匕首的情况已经在上面设置了imageName
+                const dagger = selectDaggerType();
+                switch(dagger.name) {
+                    case 'Dagger':
+                        imageName = 'Dagger.png';
+                        break;
+                    case 'Falchion Knife':
+                        imageName = 'FalchionKnife.png';
+                        break;
+                    case 'Gladius Daggers':
+                        imageName = 'GladiusDaggers.png';
+                        break;
+                    case 'Hook Dagger':
+                        imageName = 'Hook.png';
+                        break;
+                }
+            }
+            
+            onForgeSuccess(weaponDetails, usedMinerals, rateInfo, imageName);
+        }
+        
+        // 矿物倍率
+        const mineralRates = {
+            'stone': 0.2,
+            'sand_stone': 0.25,
+            'copper': 0.3,
+            'iron': 0.35,
+            'tin': 0.425,
+            'silver': 0.5,
+            'gold': 0.65,
+            'mushroomith': 0.8,
+            'platinum': 0.8,
+            'bananite': 0.85,
+            'cardboardite': 0.7,
+            'aite': 1,
+            'poopite': 1.2,
+            'cobalt': 1.5,
+            'titanium': 1.8,
+            'volcanic_rock': 1.3,
+            'lapis_lazuli': 1.4,
+            'quartz': 0.9,
+            'amethyst': 1.6,
+            'topaz': 1.7,
+            'diamond': 3,
+            'sapphire': 2.5,
+            'cuprite': 1.1,
+            'obsidian': 2,
+            'emerald': 2.8,
+            'ruby': 2.9,
+            'rivalite': 2.2,
+            'uranium': 2.3,
+            'myhril': 3.5,
+            'eye_ore': 1.9,
+            'fireite': 2.1,
+            'magmaite': 2.4,
+            'lightite': 1.2,
+            'demonite': 3.2,
+            'darkryte': 2.6,
+            'blue_crystal': 1.5,
+            'orange_crystal': 1.6,
+            'green_crystal': 1.7,
+            'magenta_crystal': 1.8,
+            'crimson_crystal': 2.7
+        };
+        
+        // 矿物区域标签
+        const mineralTags = {
+            'stone': '新手村',
+            'sand_stone': '新手村',
+            'copper': '新手村',
+            'iron': '新手村',
+            'tin': '新手村',
+            'silver': '新手村',
+            'gold': '新手村',
+            'mushroomith': '新手村',
+            'platinum': '新手村',
+            'bananite': '新手村',
+            'cardboardite': '新手村',
+            'aite': '新手村',
+            'poopite': '新手村'
+        };
+        
+        // 修改搜索功能以支持标签搜索
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filterValue = filterSelect.value;
+            
+            mineralItems.forEach(item => {
+                const mineralName = item.querySelector('.mineral-name').textContent.toLowerCase();
+                const rarity = item.dataset.rarity;
+                const mineralType = item.dataset.mineral;
+                
+                let matchesSearch = true;
+                
+                // 检查是否是标签搜索
+                if (searchTerm.startsWith('&')) {
+                    const tag = searchTerm.substring(1);
+                    if (tag === '新手村') {
+                        matchesSearch = mineralTags[mineralType] === '新手村';
+                    } else {
+                        matchesSearch = false;
+                    }
+                } else {
+                    matchesSearch = mineralName.includes(searchTerm);
+                }
+                
+                const matchesFilter = filterValue === 'all' || rarity === filterValue;
+                
+                if (matchesSearch && matchesFilter) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

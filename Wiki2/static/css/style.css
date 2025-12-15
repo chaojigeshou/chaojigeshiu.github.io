@@ -1,0 +1,162 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f5f5f5;
+    transition: background-color 0.3s ease;
+}
+
+/* 页面加载动画相关样式 */
+.page-loading {
+    overflow: hidden;
+}
+
+.page-loading .container {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.8s ease-out;
+}
+
+.animated-title {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    font-size: 3rem;
+    font-weight: bold;
+    color: #007bff;
+    opacity: 0;
+    z-index: 10000;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-shadow: 0 0 20px rgba(0, 123, 255, 0.7);
+}
+
+.animated-title.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.animated-title.hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+body.dark-mode {
+    background-color: #1a1a1a;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .container {
+    background-color: #2d2d2d;
+    color: #f5f5f5;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode h1 {
+    color: #f5f5f5;
+}
+
+p {
+    color: #666;
+    line-height: 1.6;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode p {
+    color: #ccc;
+}
+
+ul {
+    color: #666;
+    line-height: 1.6;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode ul {
+    color: #ccc;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode a {
+    color: #66b3ff;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.contact-info {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+body.dark-mode .contact-info {
+    background-color: #404040;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.theme-toggle:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);
+}
+
+body.dark-mode .theme-toggle {
+    background-color: #66b3ff;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background-color: #3399ff;
+}
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .footer {
+    border-color: #444;
+}

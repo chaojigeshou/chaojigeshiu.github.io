@@ -1,0 +1,264 @@
+/* 锻造记录区域样式 */
+.forge-history-container {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, #34495e, #2c3e50);
+    border-radius: 15px;
+    border: 3px solid #3498db;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.forge-history-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.clear-history-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.clear-history-btn:hover {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.clear-history-btn:active {
+    transform: translateY(0);
+}
+
+.forge-history-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #3498db;
+    font-size: 24px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.forge-history-content {
+    min-height: 50px;
+}
+
+.forge-result-item {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #2c3e50, #1a2a3a);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    border: 2px solid #3498db;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+    display: flex;
+    align-items: flex-start;
+}
+
+.forge-result-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    border-color: #3498db;
+}
+
+.forge-result-header {
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 10px;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+.forge-result-details {
+    font-size: 15px;
+    color: #ecf0f1;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* 图片显示样式 */
+.result-image {
+    max-width: 100px;
+    height: auto;
+    margin: 0 15px 0 0;
+    border-radius: 8px;
+    cursor: zoom-in;
+    border: 3px solid #3498db;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+}
+
+.result-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+}
+
+/* 调整文本内容，使其在图片旁边对齐 */
+.forge-result-text {
+    flex: 1;
+}
+
+/* 深色模式适配 */
+body.dark-mode .forge-history-container {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    border-color: #718096;
+}
+
+body.dark-mode .forge-history-title {
+    color: #f7fafc;
+}
+
+body.dark-mode .forge-result-item {
+    background: linear-gradient(to bottom, #1a202c, #2d3748);
+}
+
+body.dark-mode .forge-result-header {
+    color: #63b3ed;
+}
+
+.timestamp {
+    font-size: 0.75em;
+    color: #718096;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: normal;
+}
+
+body.dark-mode .forge-result-details {
+    color: #cbd5e0;
+}
+
+body.dark-mode .no-history-message {
+    color: #a0aec0;
+}
+
+.no-history-message {
+    color: #718096;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(to right, #e2e8f0, #f7fafc);
+    border-radius: 8px;
+    margin: 10px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .modal-content {
+    background-color: #2d2d2d;
+    color: #f5f5f5;
+    border-color: #555;
+}
+
+body.dark-mode .minerals-used {
+    background: linear-gradient(to right, #2d3748, #4a5568);
+}
+
+body.dark-mode .rate-details {
+    background: linear-gradient(to right, #2d3748, #4a5568);
+    color: #63b3ed;
+}
+
+body.dark-mode .close {
+    color: #ccc;
+}
+
+body.dark-mode .close:hover,
+body.dark-mode .close:focus {
+    color: #fff;
+}
+
+body.dark-mode .result-image,
+body.dark-mode .enlarged-image {
+    background-color: #deb887; /* 棕黄色背景在深色模式下保持一致 */
+}
+
+/* 动画关键帧 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.minerals-used {
+    margin: 10px 0;
+    padding: 8px;
+    background: linear-gradient(90deg, #34495e, #2c3e50);
+    border-radius: 8px;
+    font-size: 0.9em;
+    border: 1px solid #3498db;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.mineral-tag {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    margin: 3px 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.mineral-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.rate-details {
+    margin: 10px 0;
+    padding: 10px;
+    background: linear-gradient(90deg, #34495e, #2c3e50);
+    border-radius: 8px;
+    font-size: 0.85em;
+    color: #2ecc71;
+    line-height: 1.5;
+    border: 1px solid #2ecc71;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
